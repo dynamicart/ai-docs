@@ -2,9 +2,9 @@
 
 # AI Docs 🚀
 
-> **AI-driven documentation workflow automation.**
+> **Stop AI agents from forgetting context and re-exploring your repo every session.**
 
-`AI Docs` is a Markdown-based framework that keeps your development process structured and searchable, with a special focus on collaborative work with AI agents (e.g., Antigravity, Claude Code, OpenCode).
+`AI Docs` is a lightweight Markdown framework (`agent.md` + `_docs/` + `/` workflows) that gives Antigravity, Claude Code, and OpenCode persistent memory, structured tasks/ADRs, and a zero-dependency Kanban board.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Markdown](https://img.shields.io/badge/docs-Markdown-blue.svg)
@@ -12,7 +12,18 @@
 ![Works with any AI agent](https://img.shields.io/badge/works%20with-any%20AI%20agent-green.svg)
 [![OKF v0.2](https://img.shields.io/badge/OKF-v0.2%20conformant-blueviolet.svg)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 
-Since v0.2 of this template, `_docs/` is also an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)-conformant knowledge bundle: `type`-tagged concepts, `index.md`/`log.md` reserved files, and plain markdown cross-links instead of Obsidian wikilinks — so any generic OKF consumer (not just Obsidian) can read it without translation.
+
+---
+
+## ⚡ Quick Start (30 seconds)
+
+```bash
+git clone --depth 1 --branch release https://github.com/dynamicart/ai-docs.git my-project
+cd my-project && rm -rf .git && git init
+```
+
+Open the folder in your AI agent and run: `/install` → `/project-sync` → `/agent-sync`.
+*(Adding to an existing repo or prefer `release.zip`? See the [Full Setup Guide](#-quick-start).)*
 
 ---
 
