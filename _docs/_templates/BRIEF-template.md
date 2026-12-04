@@ -1,10 +1,11 @@
 ---
 type: Brief
-id: BRIEF-TASK-000
-task_id: TASK-000
+id: BRIEF-HANDLE-000
+task_id: TASK-HANDLE-000
 title: "Brief: [Task Name]"
 project: "project-name"
 author: human
+assignee: ""
 status: "ready"
 # status values: draft | ready | revised
 created: 2025-01-01

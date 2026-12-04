@@ -1,5 +1,5 @@
 ---
-description: Regenerates the `_docs/arch/*.md` live-reference files (STACK, DIRECTORY-MAP, ENTRYPOINTS, DATABASE-SCHEMA, CONFIG-ENV, INTEGRATIONS) from the current state of the codebase. Unlike agent-sync/project-sync, this reads the actual project files, not just `_docs/`.
+description: Regenerates `_docs/arch/*.md` live references (stack, directory-map, entrypoints, database-schema, config-env, integrations) from current codebase state.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

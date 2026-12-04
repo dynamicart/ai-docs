@@ -1,5 +1,5 @@
 ---
-description: Closes the current TASK file, updates DECISIONS-LOG.md, and optionally runs journal-distill.
+description: Closes a TASK file, verifies with user, updates tracking/board, and offers relevant sync commands.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

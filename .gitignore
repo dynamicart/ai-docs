@@ -1,3 +1,5 @@
 .idea/**
 test/**
 local/**
+.agents/.local-handle
+GEMINI.md

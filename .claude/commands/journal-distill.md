@@ -1,5 +1,5 @@
 ---
-description: Saves the essence of the current chat session into a structured JOURNAL markdown file. Preserves context, decisions, and open questions — in a machine-processable format.
+description: Distills chat session context, decisions, and open questions into a structured JOURNAL file.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

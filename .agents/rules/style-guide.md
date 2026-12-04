@@ -25,9 +25,14 @@ Rules for project coding, code documentation, and maintenance routines. Goal: su
 
 ### 2. Knowledge Bundle & OKF Conformance
 
-- `_docs/` is an OKF v0.2 knowledge bundle (`tasks/`, `journal/`, `arch/`, `modules/`, `spec/`).
+- `_docs/` is an OKF v0.2 knowledge bundle (`tasks/`, `journal/`, `arch/`, `modules/`, `guides/`, `spec/`).
 - **Links:** Use bundle-relative markdown links (`[Title](/tasks/TASK-NNN_slug.md)`), never `[[wikilinks]]`.
 - **Frontmatter:** Every concept frontmatter must include a `type` field (`Task`, `Journal`, `Module`, etc.).
+- **Conciseness & Audience Density:**
+  - *Agent-first* (`modules/*.md`, `arch/*.md`, `Agent Summary`): telegraphic style, compact lists/tables, zero filler; link reference files instead of long tutorial code blocks.
+  - *Human + agent* (`PLAN`, `TASK`, `Journal`): crisp, direct prose without cross-section repetition.
+  - *User / Product-facing* (`guides/*.md`): clear, jargon-free, code-free prose suitable for end-users/admins and direct in-app help embedding.
+  - *Raw inputs* (`BRIEF`): preserve original user specification/SQL verbatim.
 - Detailed schemas, validation, and file rules live in the **Documentation Workflow Skill** (`.agents/skills/documentation/SKILL.md`).
 
 ### 3. End-of-Task Maintenance Routine
@@ -46,3 +51,9 @@ If understanding a code unit required disproportionate discovery effort that wil
 - **Not for one-offs:** Do not propose it for a throwaway lookup, nor if an existing `arch/*.md` or `modules/*.md` file already covers it — check first.
 - **No module file yet:** Say so; `/module-sync` will offer to create one from `MODULE-template.md`.
 - **Once per module:** One proposal per module, at the end of the task — not mid-work, and not repeated for the same module in the same session.
+
+#### User-Facing Change Trigger (`/guide-sync`)
+If the task modified UI screens, user/admin workflows, public CLI/API behavior, or user-visible statuses/messages, propose `/guide-sync <guide-slug>` at the end of the task:
+- **Proposal only:** Never run `/guide-sync` automatically; it requires human invocation.
+- **Seed sentence:** Name the guide (or target `surface`) and state in one sentence what user-visible behavior changed.
+- **Skip internal-only work:** Do not propose it for pure refactors, internal bugfixes, or test/infra changes with no user-visible impact.

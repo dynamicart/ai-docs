@@ -1,5 +1,5 @@
 ---
-description: Regenerates `_docs/BOARD.md`, a plaintext markdown kanban view of all TASK files, grouped by `status` with each card showing the "Approach / Plan" checklist progress. Pure read+render, no interpretation or judgment involved — safe to run automatically from `/task-new` and `/task-close`, and also callable manually at any time.
+description: Regenerates `_docs/BOARD.md`, a markdown kanban view of all TASK files grouped by status with subtask progress.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

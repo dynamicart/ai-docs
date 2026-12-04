@@ -1,5 +1,5 @@
 ---
-description: Regenerates the `_docs/PROJECT-OVERVIEW.md` file from the project's current state. This file is a professional extract for project managers and external observers.
+description: Regenerates `_docs/PROJECT-OVERVIEW.md` (dynamic project status) and refreshes `_docs/index.md` bundle map.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

@@ -1,5 +1,5 @@
 ---
-description: Creates a new TASK file in the `_docs/tasks/` folder based on the template. Automatically fills the YAML frontmatter from the provided data and information extracted from the context.
+description: Creates a new TASK file in `_docs/tasks/` from template, brief, or journal, and updates tracking.
 ---
 
 <!-- AI_DOCS_WRAPPER -->

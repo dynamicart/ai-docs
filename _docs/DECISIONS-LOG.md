@@ -1,7 +1,7 @@
 ---
 type: "Decisions Log"
 project: "ai-docs"
-updated: 2026-08-20
+updated: 2026-11-15
 ---
 
 # Decisions Log — AI Docs
@@ -15,6 +15,63 @@ updated: 2026-08-20
 > map one-to-one onto a single OKF concept the way TASK/JOURNAL files do. It plays the
 > same role as OKF's reserved `log.md` (§7) but with a domain-specific, per-ADR structure;
 > `_docs/log.md` stays reserved for the generic, flat chronological history (see skill §7).
+
+---
+
+## ADR-004: Multi-developer task namespacing and per-handle folders
+
+**Date:** 2026-11-15
+**Status:** accepted
+**Stale after:**
+**Journal:**
+**Task:**
+
+### Context
+
+When multiple developers work in parallel on separate local branches, sequential global numbering (`TASK-001`, `TASK-002`, ...) causes ID collisions, filename collisions, and merge conflicts in `_docs/tasks/index.md` and `_docs/BOARD.md`.
+
+### Question
+
+How should tasks, briefs, and plans be organized and numbered so multiple developers can create and close tasks concurrently without collisions or fragile links?
+
+### Alternatives
+
+**Option A: Developer-name subfolders (`_docs/tasks/john/TASK-001_slug.md`)**
+- Description: Group files by developer first name.
+- Advantage: Simple visual separation.
+- Disadvantage: Name-based paths break OKF relative links on rename, team growth (two Johns), or task reassignment; does not prevent `TASK-001` ID collisions across folders.
+
+**Option B (flat): Immutable handle prefix in ID (`TASK-<HANDLE>-NNN`) in flat `_docs/tasks/`**
+- Description: Namespace IDs with an immutable short handle and store `assignee` in YAML frontmatter.
+- Advantage: Globally unique IDs, reassignment without moving files.
+- Disadvantage: All developers' files still share one directory and `tasks/index.md`.
+
+**Option B + per-handle folders (Chosen)**
+- Description: Store each developer's tasks, briefs, plans, and local `index.md` under `_docs/tasks/<handle>/` using immutable handles (`TASK-<HANDLE>-NNN`), while keeping `assignee` in frontmatter for mutable ownership.
+- Advantage: Globally unique IDs and filenames, isolated per-handle `index.md` (eliminating index merge conflicts), and mutable ownership via `assignee` without ever moving files or breaking links.
+- Disadvantage: Requires recursive scanning (`_docs/tasks/**/TASK-*.md`) in `/board-sync` and viewer tools.
+
+### Decision
+
+Use **immutable developer-handle folders and prefixed IDs**:
+- Directory layout: `_docs/tasks/<handle>/` (lowercase immutable developer nick/handle chosen at onboarding, e.g., `jdoe`, `kati`, `jd`), containing `TASK-<HANDLE>-NNN_slug.md`, `briefs/TASK-<HANDLE>-NNN_brief.md`, `plans/TASK-<HANDLE>-NNN_plan.md`, and `index.md`.
+- Identifier pattern: `TASK-<HANDLE>-NNN` (uppercase handle in ID).
+- Ownership: `assignee` field in `Task`, `Brief`, and `Plan` YAML frontmatter represents the *current* owner and can change freely without moving files.
+- Backward compatibility: Existing flat tasks (`TASK-001`, `TASK-002`) remain valid in `_docs/tasks/` per OKF §10.
+- Board generation: `/board-sync` scans `_docs/tasks/**/TASK-*.md` recursively to build `_docs/BOARD.md`.
+
+### Rationale
+
+Separating the immutable creation namespace (`<handle>` in path and ID) from mutable ownership (`assignee` in frontmatter) prevents link breakage on renames or handovers, while per-handle `index.md` files eliminate the most frequent git merge conflicts on parallel branches.
+
+### Consequences
+
+- Workflows (`/task-new`, `/plan-new`, `/task-close`, `/board-sync`), schemas, and templates must support `<handle>` resolution and recursive task discovery.
+- `_docs/tasks/index.md` serves as the top-level directory index linking to `<handle>/` subdirectories and legacy root tasks.
+
+### Review Criteria
+
+Revisit if an external issue tracker (e.g., Jira, Linear, GitHub Issues) becomes the canonical source of task IDs.
 
 ---
 

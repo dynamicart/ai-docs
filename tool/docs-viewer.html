@@ -30,6 +30,7 @@
     --type-task: #5b8cff;
     --type-journal: #f2994a;
     --type-module: #e0c341;
+    --type-guide: #38bdf8;
     --type-arch: #b56bff;
     --type-spec: #3fbf6f;
     --type-other: #6b7280;
@@ -397,6 +398,7 @@
           <option value="Task">Task</option>
           <option value="Journal">Journal</option>
           <option value="Module">Module</option>
+          <option value="Guide">Guide</option>
           <option value="Arch">Arch</option>
           <option value="Spec">Spec</option>
           <option value="Template">Template</option>
@@ -463,6 +465,7 @@
     "Task": "var(--type-task)",
     "Journal": "var(--type-journal)",
     "Module": "var(--type-module)",
+    "Guide": "var(--type-guide)",
     "Arch": "var(--type-arch)",
     "Spec": "var(--type-spec)",
     "Template": "var(--type-other)",
@@ -726,6 +729,7 @@
     if (/\/tasks\//.test(p) && /^task-/.test(name)) return "Task";
     if (/\/journal\//.test(p)) return "Journal";
     if (/\/modules\//.test(p)) return "Module";
+    if (/\/guides\//.test(p)) return "Guide";
     if (/\/arch\//.test(p)) return "Arch";
     if (/\/spec\//.test(p)) return "Spec";
     if (/\/_templates\//.test(p)) return "Template";
@@ -1619,7 +1623,7 @@
   /* ---------- Sidebar ---------- */
 
   function renderSidebar() {
-    var order = ["Task", "Journal", "Module", "Arch", "Spec", "Template", "Meta", "Other"];
+    var order = ["Task", "Journal", "Module", "Guide", "Arch", "Spec", "Template", "Meta", "Other"];
     var groups = {};
     state.docs.forEach(function (doc) {
       var type = doc.type;

@@ -11,6 +11,7 @@ okf_version: "0.2"
 * [tasks/](tasks/) - active and closed development tasks
 * [journal/](journal/) - session-by-session working history
 * [arch/](arch/) - architecture diagrams and schemas
+* [guides/](guides/) - durable product and help guides
 * [spec/](spec/) - business specs and user stories
 
 # Root documents

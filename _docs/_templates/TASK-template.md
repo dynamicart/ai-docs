@@ -1,9 +1,10 @@
 ---
 type: Task
-id: TASK-000
+id: TASK-HANDLE-000
 title: "Short Task Name"
 description: "One-sentence summary of what this task achieves."
 project: "project-name"
+assignee: ""
 status: "planning"
 # status values: planning | in-progress | review | done | postponed
 priority: "medium"
@@ -25,7 +26,7 @@ generated: { by: "agent:manual", at: "2025-01-01T00:00:00Z" }
 verified: []
 ---
 
-# TASK-000: Short Task Name
+# TASK-HANDLE-000: Short Task Name
 
 ## Goal
 
@@ -39,8 +40,8 @@ verified: []
 
 > Link any brief, plan, session, spec or ADR:
 >
-> - Brief: [TASK-000 Brief](/tasks/briefs/TASK-000_brief.md) (if human-authored brief exists)
-> - Implementation Plan: [TASK-000 Plan](/tasks/plans/TASK-000_plan.md) (if technical plan was drafted)
+> - Brief: [BRIEF-HANDLE-000](/tasks/handle/briefs/BRIEF-HANDLE-000.md) (if human-authored brief exists)
+> - Implementation Plan: [PLAN-HANDLE-000](/tasks/handle/plans/PLAN-HANDLE-000.md) (if technical plan was drafted)
 > - Session: [JOURNAL-2025-01-01-topic](/journal/JOURNAL-2025-01-01-topic.md)
 > - Spec file: `_docs/spec/feature-xyz.md`
 > - Related decision: [ADR-NNN](/DECISIONS-LOG.md#adr-nnn)

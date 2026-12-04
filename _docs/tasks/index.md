@@ -13,6 +13,7 @@
 
 # Subdirectories
 
+* [ptt/](ptt/) - developer `ptt` tasks, briefs and plans
 * [briefs/](briefs/) - human-authored task briefs
 * [plans/](plans/) - agent-generated technical implementation plans
 

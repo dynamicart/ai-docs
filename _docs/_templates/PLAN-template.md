@@ -1,9 +1,10 @@
 ---
 type: Plan
-id: PLAN-TASK-000
-task_id: TASK-000
+id: PLAN-HANDLE-000
+task_id: TASK-HANDLE-000
 title: "Implementation Plan: [Task Name]"
 project: "project-name"
+assignee: ""
 status: "proposed"
 # status values: proposed | approved | in-progress | completed
 created: 2025-01-01
@@ -17,7 +18,7 @@ tags:
 
 ## 1. Technical Summary & Approach
 
-> Architecture choices, patterns, trade-offs; mention relevant ADRs/invariants.
+> Concise architecture choices, patterns, trade-offs, and relevant ADRs/invariants (do not repeat Step 3 details).
 
 ## 2. Affected Files & Components
 
@@ -53,7 +54,7 @@ tags:
 
 ## 6. High-Level Milestones (for TASK-NNN Approach / Plan)
 
-> Synced into TASK-NNN "Approach / Plan" (read by `/board-sync`):
+> Synced into TASK-NNN "Approach / Plan" (read by `/board-sync`); keep 1 concise line per milestone without method-list bloat:
 
 - [ ] Milestone 1: ...
 - [ ] Milestone 2: ...
