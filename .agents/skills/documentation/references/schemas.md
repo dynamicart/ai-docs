@@ -8,14 +8,15 @@ Every concept's frontmatter starts with the OKF-required `type` field — the co
 
 ## 1. TASK Schema
 
-Used for actionable development or documentation tasks (`_docs/tasks/TASK-NNN_slug.md`).
+Used for actionable development or documentation tasks (`_docs/tasks/<handle>/TASK-<HANDLE>-NNN_slug.md`, or legacy `_docs/tasks/TASK-NNN_slug.md`).
 
 ```yaml
 type: Task                         # REQUIRED (OKF) — concept category, do not repurpose
-id: TASK-NNN
+id: TASK-HANDLE-NNN
 title: "Title"
 description: "One-sentence summary of what this task achieves."   # OKF recommended
 project: "project-name"
+assignee: ""                       # current owner (mutable; decoupled from immutable <handle>)
 status: "planning"                 # planning | in-progress | review | done | postponed
 priority: "medium"                 # critical | high | medium | low
 created: YYYY-MM-DD
@@ -102,15 +103,16 @@ verified: []                       # same shape as TASK.verified — never self-
 
 ## 4. BRIEF Schema
 
-Used for human-authored task requirements (`_docs/tasks/briefs/TASK-NNN_brief.md`).
+Used for human-authored task requirements (`_docs/tasks/<handle>/briefs/BRIEF-<HANDLE>-NNN.md`).
 
 ```yaml
 type: Brief                        # REQUIRED (OKF) — concept category
-id: BRIEF-TASK-NNN
-task_id: TASK-NNN
+id: BRIEF-HANDLE-NNN
+task_id: TASK-HANDLE-NNN
 title: "Brief: [Task Name]"
 project: "project-name"
 author: human
+assignee: ""
 status: "ready"                    # draft | ready | revised
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -121,17 +123,49 @@ tags: [brief]
 
 ## 5. PLAN Schema
 
-Used for agent-generated technical plans (`_docs/tasks/plans/TASK-NNN_plan.md`).
+Used for agent-generated technical plans (`_docs/tasks/<handle>/plans/PLAN-<HANDLE>-NNN.md`).
 
 ```yaml
 type: Plan                         # REQUIRED (OKF) — concept category
-id: PLAN-TASK-NNN
-task_id: TASK-NNN
+id: PLAN-HANDLE-NNN
+task_id: TASK-HANDLE-NNN
 title: "Implementation Plan: [Task Name]"
 project: "project-name"
+assignee: ""
 status: "proposed"                 # proposed | approved | in-progress | completed
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 generated: { by: "agent:<agent-id>", at: "<ISO8601>" }
 tags: [plan]
 ```
+
+---
+
+## 6. GUIDE Schema
+
+Used for durable, code-free product and help documentation (`_docs/guides/<slug>.md`).
+
+```yaml
+type: Guide                        # REQUIRED (OKF) — concept category
+id: GUIDE-slug
+title: "Feature or Screen Title"
+description: "One-sentence summary of what this feature is for."
+project: "project-name"
+status: "active"                   # draft | active | deprecated
+audience: "end-user"               # end-user | admin | operator | integrator
+surface: ""                        # URL route, CLI command, or UI panel name
+lang: "en"
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+stale_after: 90                    # days since last full human verification before needs-review
+tags: [guide]
+related_modules: []                # MODULE-* ids backing this feature
+related_tasks: []
+generated: { by: "agent:<agent-id>", at: "<ISO8601>" }
+verified: []                       # same shape as TASK.verified — never self-verified by an agent
+```
+
+### Notes & Field Rules
+- Managed via `/guide-sync` (proposal-only, requires human approval).
+- Body must remain **code-free** (no class names, SQL tables, or internal file paths) so guides can be embedded directly as in-app help.
+- If any `related_modules` entry has `updated` newer than `guide.updated`, flag the guide as `needs-review` during `/guide-sync`.

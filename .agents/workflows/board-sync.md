@@ -12,7 +12,7 @@ No arguments. Full rebuild (safe to call manually or from `/task-new`/`/task-clo
 
 #### 1. Source Files
 
-1. `_docs/tasks/TASK-*.md`: Frontmatter (`status`, `priority`, `complexity`, `updated`, `title`) and "Approach / Plan" checkbox list.
+1. `_docs/tasks/**/TASK-*.md` (incl. legacy root `TASK-*.md`): Frontmatter (`status`, `priority`, `complexity`, `assignee`, `updated`, `title`) and "Approach / Plan" checkbox list.
 2. `_docs/_templates/BOARD-template.md`: Column skeleton and header.
 
 #### 2. Generation Rules
@@ -20,8 +20,8 @@ No arguments. Full rebuild (safe to call manually or from `/task-new`/`/task-clo
 1. **Columns (fixed order)**: `Planning` → `In Progress` → `Review` → `Done` → `Postponed`. Empty column: `*(no tasks)*`.
 2. **Card format**:
    - Checkbox: `- [ ]` (non-done) or `- [x]` (`status: done`).
-   - Link: `TASK-NNN — <title>` (bundle-relative link to task).
-   - Trailing metadata: `` `priority · complexity` ``.
+   - Link: `TASK-<HANDLE>-NNN — <title>` (or legacy `TASK-NNN — <title>`, bundle-relative).
+   - Trailing metadata: `` `priority · complexity` `` (append ` · @assignee` if set).
    - Progress: `— X/Y subtasks` (if "Approach / Plan" has ≥1 item).
 3. **Subtasks**: Nest checklist items verbatim from "Approach / Plan" (same text and checked state).
 4. **Stale warning**: If `status: in-progress` and `updated` > 14 days ago, append: `- ⚠ stale — not updated in N days`.
@@ -31,7 +31,7 @@ No arguments. Full rebuild (safe to call manually or from `/task-new`/`/task-clo
 
 #### 3. Execution Steps
 
-1. Read template and all `_docs/tasks/TASK-*.md` files.
+1. Read template and all `_docs/tasks/**/TASK-*.md` files recursively.
 2. Group, sort, and render cards per rules.
 3. Overwrite `_docs/BOARD.md` in full. (Do not update `_docs/log.md` — board sync has no history).
 4. Output: "`BOARD.md` synced: [N] tasks across [N] columns, [N] stale, [N] skipped (unrecognized status)."

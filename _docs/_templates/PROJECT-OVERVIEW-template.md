@@ -65,6 +65,8 @@ project-name/
 │   │   └── index.md
 │   ├── modules/               ← durable module references (/module-sync)
 │   │   └── index.md
+│   ├── guides/                ← durable product/help guides (/guide-sync)
+│   │   └── index.md
 │   └── _templates/
 └── ...
 ```

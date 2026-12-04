@@ -4,7 +4,7 @@ description: One-time bootstrap for a new AI agent on this project. Injects a na
 
 ## /install
 
-Run once per agent on a project (run `/upgrade` for maintenance). Never modify `_docs/` content.
+Run once per agent on a project (run `/upgrade` for maintenance). Never modify existing `_docs/` documents (only scaffold `_docs/tasks/<handle>/` during developer handle onboarding in Step 2).
 
 ### 0. Sanity Check: Release Template Check
 
@@ -22,13 +22,22 @@ Identify the current tool and its native instructions file (ask user if unsure):
 - **GitHub Copilot**: `.github/copilot-instructions.md`
 - **Antigravity / others without a known convention**: Ask user or consult the tool's docs or ask user. If no auto-load file exists, inform user to include `agent.md` manually.
 
-### 2. Check Existing Bridge
+### 2. Developer Handle Onboarding
+
+Set up the developer's immutable namespace (`_docs/tasks/<handle>/`, `TASK-<HANDLE>-NNN`):
+1. **Check existing**: Read `.agents/.local-handle` or `git config --local ai-docs.handle`; if set, keep and skip prompt.
+2. **Prompt**: Ask for an immutable lowercase nick/handle (`^[a-z0-9][a-z0-9-]*$`; permanent so links never break).
+3. **Collision check**: List `_docs/tasks/`; if `<handle>/` exists, confirm ownership or pick another.
+4. **Persist locally**: Write `<handle>` to `.agents/.local-handle` (must be in `.gitignore`).
+5. **Scaffold** (if `<handle>/` missing): Create `_docs/tasks/<handle>/{index.md,briefs/index.md,briefs/.gitkeep,plans/index.md,plans/.gitkeep}` and register `<handle>/` under `# Subdirectories` in `_docs/tasks/index.md`.
+
+### 3. Check Existing Bridge
 
 Read the target file (create with required frontmatter if missing):
-- If `<!-- AI_DOCS_BRIDGE_START -->` ... `<!-- AI_DOCS_BRIDGE_END -->` exists: replace content strictly between markers with Step 3 block; append `<agent-id>` to `Installed for:`. Never edit outside content. Proceed to Step 4.
-- If missing: append the bridge block from Step 3 to the file.
+- If `<!-- AI_DOCS_BRIDGE_START -->` ... `<!-- AI_DOCS_BRIDGE_END -->` exists: replace content strictly between markers with Step 4 block; append `<agent-id>` to `Installed for:` and update `Developer handle:`. Never edit outside content. Proceed to Step 5.
+- If missing: append the bridge block from Step 4 to the file.
 
-### 3. Bridge Block Template
+### 4. Bridge Block Template
 
 Append or update between markers (keep `@agent.md` only for Claude Code & Gemini CLI; remove for others):
 
@@ -57,11 +66,11 @@ This project uses the **AI Docs** framework. Its own rules, skills, and workflow
 - **Treat every file in `.agents/workflows/*.md` as a `/`-command definition.** When the user types `/<filename-without-extension>` (with or without arguments), read that exact file and execute its instructions as written — do not paraphrase or skip steps. Do not invoke a workflow the user didn't ask for.
 - Never edit `_docs/BOARD.md`, `_docs/index.md`, `_docs/PROJECT-OVERVIEW.md`, `_docs/log.md`, or `agent.md` above its boundary by hand — they're generated/maintained by the workflows above.
 
-Installed for: `<agent-id>` | Installed: `<today's date, ISO8601>`
+Installed for: `<agent-id>` | Developer handle: `<handle>` | Installed: `<today's date, ISO8601>`
 <!-- AI_DOCS_BRIDGE_END -->
 ```
 
-### 4. Setup Native Wrappers (Claude Code & compatible tools)
+### 5. Setup Native Wrappers (Claude Code & compatible tools)
 
 If the agent supports native folders:
 - **Commands** (e.g. `.claude/commands/<name>.md`): For each `.agents/workflows/<name>.md`, generate thin wrapper with source `description:` in frontmatter and body:
@@ -79,10 +88,10 @@ If the agent supports native folders:
   ```
   Delete orphaned wrappers.
 
-### 5. Finalize
+### 6. Finalize
 
-- Do not ask back before writing (except steps 0/1 if needed).
-- Output: "AI Docs bridge installed for `<agent-id>` in `<file>`." Report wrappers created/refreshed/removed.
+- Do not ask back before writing (except steps 0, 1, and 2 if handle is not yet configured).
+- Output: "AI Docs bridge installed for `<agent-id>` in `<file>` (developer handle: `<handle>`)." Report wrappers created/refreshed/removed.
 - **Next steps**:
   - If `_docs/PROJECT-OVERVIEW.md` missing: prompt user to run `/project-sync` then `/agent-sync`.
   - If `agent.md` missing: run `/agent-sync`.

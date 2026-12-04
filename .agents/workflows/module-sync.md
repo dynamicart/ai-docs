@@ -4,7 +4,7 @@ description: Proposes delta updates for a single `_docs/modules/*.md` file based
 
 ## Documentation Workflow
 
-Apply **Documentation Workflow Skill** rules. `_docs/modules/*.md` are durable references (never archived on task close). Never run automatically.
+Apply **Documentation Workflow Skill** rules. `_docs/modules/*.md` are durable, agent-first references (telegraphic style, compact tables/bullets, zero filler; link reference files instead of long tutorial code blocks; never archived on task close). Never run automatically.
 
 ### /module-sync <module-name> [TASK-NNN]
 
@@ -34,22 +34,7 @@ Read in order:
 
 #### 3. Execution & Approval Rules
 
-1. **Proposal only**: Present diff proposal in chat. Never edit file before explicit user confirmation. Example format:
-   ```
-   modules/billing.md
-
-   + ## Dependencies — new line:
-   + **Depended on by:**
-   + - modules/notifications.md — sends invoice-issued notifications
-
-   + ## Change log — new row:
-   + | 2026-08-10 | Added notifications integration | TASK-052 |
-
-   ⚠ Invariant check: the diff calls the Billing service directly from the
-     Notifications controller — conflicts with the existing invariant
-     ("services only communicate through jobs"). Human decision required:
-     update the invariant, or fix the code.
-   ```
+1. **Proposal only (existing files)**: For an existing module, present diff proposal in chat. Never edit file before explicit user confirmation. If the file does not exist yet, it may be created directly without waiting for approval. 
 2. **Invariant conflict gate**: Any invariant violation is a hard blocker requiring explicit user direction.
 3. **Verification (`verified`)**:
    - Applying a delta keeps existing `verified` frontmatter unchanged.

@@ -1,6 +1,9 @@
+.agents/.local-handle
 .claude/**
 .idea/**
+_docs/tasks/ptt
 test/**
 local/**
 agent.md
 CLAUDE.md
+GEMINI.md

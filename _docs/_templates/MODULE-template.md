@@ -23,6 +23,7 @@ verified: []
 # MODULE: Module Name
 
 > Note (OKF): durable code-unit reference, never archived; one file per logical module, kept current while it exists. `verified` = human approval records (same shape as TASK); an agent must never self-verify.
+> Style: telegraphic, agent-first — compact tables/bullets, zero prose filler, no cross-section repetition, no long tutorial code blocks (link reference files instead).
 
 ## Responsibility
 

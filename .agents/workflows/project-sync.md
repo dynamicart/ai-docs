@@ -37,6 +37,6 @@ description: Regenerates `_docs/PROJECT-OVERVIEW.md` (dynamic project status) an
 3. Regenerate `_docs/index.md`:
    - Keep lean, plain markdown link list (no prose beyond 1 intro line, no Dataview).
    - Link root docs (`PROJECT-OVERVIEW.md`, `DECISIONS-LOG.md`, `log.md`, `BOARD.md`, `README.md`).
-   - Link subfolder indices: `tasks/index.md`, `journal/index.md`, `modules/index.md`.
+   - Link subfolder indices: `tasks/index.md`, `journal/index.md`, `modules/index.md`, `guides/index.md`.
    - List actual existing files under `arch/*.md` and `spec/*.md`.
 4. Output: "Project overview updated: [N] active tasks, [N] closed tasks. `_docs/index.md` refreshed."

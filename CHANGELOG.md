@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-04
+
+### Added
+- **Multi-developer task namespacing & handle onboarding (ADR-004):**
+  - Per-handle task namespaces under `_docs/tasks/<handle>/` (`TASK-<HANDLE>-NNN_slug.md`, `briefs/`, `plans/`, and local `index.md`) to prevent ID collisions and git merge conflicts on parallel branches, while keeping mutable `assignee` in YAML frontmatter.
+  - Developer handle onboarding in `/install` and `/upgrade` (persisted to gitignored `.agents/.local-handle`, with `git config --local ai-docs.handle` fallback and bridge metadata).
+- **Product & Help Guides (`_docs/guides/`) and `/guide-sync`:**
+  - `_docs/guides/` OKF v0.2 section (`GUIDE-template.md`, `_docs/guides/index.md`, `GUIDE Schema` in `schemas.md`, §13 in `SKILL.md`) for durable, code-free user/admin/operator guides consumable directly as in-app help.
+  - `/guide-sync <guide-slug> [TASK-<HANDLE>-NNN | surface]` workflow with zero-code-leakage rules, module-driven staleness checks (`related_modules`), direct creation for new guides, and proposal-only human-approved updates for existing guides.
+  - User-facing change trigger in `.agents/rules/style-guide.md` (§3) and `/task-close` to proactively suggest `/guide-sync` when UI, CLI/API, or user-visible behavior changes.
+  - `Guide` type detection, filter option, and badge color (`--type-guide`) in `tool/docs-viewer.html`.
+
+### Changed
+- **Unified Brief & Plan filenames and IDs:**
+  - Brief files now use `_docs/tasks/<handle>/briefs/BRIEF-<HANDLE>-NNN.md` with frontmatter `id: BRIEF-<HANDLE>-NNN` (previously `TASK-<HANDLE>-NNN_brief.md` / `id: BRIEF-TASK-<HANDLE>-NNN`).
+  - Plan files now use `_docs/tasks/<handle>/plans/PLAN-<HANDLE>-NNN.md` with frontmatter `id: PLAN-<HANDLE>-NNN` (previously `TASK-<HANDLE>-NNN_plan.md` / `id: PLAN-TASK-<HANDLE>-NNN`).
+- **Handle-aware workflows & recursive board scanning:** `/task-new`, `/plan-new`, `/task-close`, `/board-sync`, and `schemas.md` updated to resolve `<handle>` and scan `_docs/tasks/**/TASK-*.md` recursively (preserving backward compatibility with legacy root `TASK-NNN` files).
+- `/project-sync` and `/upgrade` updated to include `_docs/guides/` (`guides/index.md`) in the bundle map and directory bootstrap.
+
 ## [0.4.5] - 2026-11-12
 
 ### Changed
